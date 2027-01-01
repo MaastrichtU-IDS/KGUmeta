@@ -2,30 +2,8 @@
 """
 Clean, reproducible pipeline: raw SPARQL query log  ->  used-schema-element usage.
 
-Despite its origin as a Bio2RDF-2019 script (and its former name,
-parse_validate_bio2rdf2019.py, which review correctly flagged as misleading), this is the
-general preprocessing and validation path used for *all three* KGs in the paper. The
-Wikidata and DBpedia analyses in KG-Usage-analysis/ import it for `normalize_ws`,
-`add_prefixes`, `clean` and `HTTP_TAIL`; only the CSV-streaming entry point below is
-Bio2RDF-log-specific.
 
-It replaces an earlier notebook chain with a
-single, streaming, parameterized command. It addresses the issues found in that chain:
-
-  * NUL-safe, quote/newline-safe CSV streaming (the raw log has embedded newlines,
-    commas, '""'-escaped quotes, and a few stray NUL bytes that crash naive readers).
-  * No semantically-corrupting string hacks. In particular we do NOT rewrite '<>' to
-    '?class' (that turns a constant into a variable). Relative IRIs are handled by
-    giving the parser a base IRI instead.
-  * Full percent-decoding (urllib unquote), not just '%3A' -> ':'.
-  * HTTP request parameters accidentally appended to the query text
-    (e.g. '...&format=text/html&timeout=0&run=Run Query') are stripped.
-  * Standard prefixes are added only when a prefix is *used but not declared*,
-    so we never duplicate or shadow a query's own PREFIX declarations.
-  * A real SPARQL 1.1 parser (rdflib) is used for validation, and schema elements are
-    read from the *typed* algebra (URIRef / Variable / Literal / BNode / Path), so the
-    fragile ', '-splitting and e_b/g_ blank-node heuristics are gone. Property paths
-    (e.g. wdt:P279*) are walked to recover every predicate IRI inside them.
+  
 
 Agent classification follows the paper's *effective* rule (which differs from the
 keyword list stated in the methods): organic = browser UA; none = empty UA or the "-" placeholder;
