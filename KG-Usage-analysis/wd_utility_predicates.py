@@ -1,8 +1,4 @@
-"""Predicate-suggestion counterpart to the type-suggestion experiment.
 
-Review comment: "It is also unclear why only type/class suggestions are evaluated, while the
-generated usage metadata also covers predicates and predicate suggestion is equally relevant
-to SPARQL autocomplete."
 
 Same design as wd_utility_ranking.py, but over PREDICATES instead of classes:
   train  = Wikidata organic-int1-int3 log2017 (2017-06-12 to 2017-09-03)
