@@ -1,17 +1,4 @@
-"""Publish the queries behind the closure-bound claim, and report the bound against the
-class universe rather than TSE.
 
-Addresses two reproducibility gaps raised in review:
-
-  (a) The manuscript says a single query anchored at a very general class would, under a
-      closure-based notion of usage, mark most of the ontology as used. This script ranks the
-      anchors greedily by how many new classes each adds (one query per anchor suffices) and
-      writes one example query for each step, so the claim can be checked.
-
-  (b) The manuscript states the closure would mark ~62% of Wikidata *classes* as used, but
-      wd_closure_bound.py reported the closure-derived additions as a percentage of TSE,
-      whose denominator mixes classes and predicates. This script reports both denominators
-      explicitly so the quoted figure is unambiguous.
 
 Outputs:
   out/wd_closure_anchor_queries.tsv   greedy anchor steps with one example query each
