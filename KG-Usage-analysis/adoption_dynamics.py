@@ -6,9 +6,6 @@ Wikidata: predicates present in the 2018 dump but absent from the 2017 dump are
 of new predicates get queried at all, (b) where they rank among all queried
 predicates, and (c) how many members of the most-popular core are new.
 
-Bio2RDF: Release 3 (mid-2014) added datasets/vocabulary over Release 2. We ask
-how much of the Release-3-added predicate vocabulary is queried, and its rank,
-in the 2019 log.
 
 Input:  generated-usage-metadata/wikidata-schema/preds_{2017,2018}.txt,
         generated-usage-metadata/Wikidata {robotic,organic}-int7 log2018_kg2018_combined_schema_elements.csv,
