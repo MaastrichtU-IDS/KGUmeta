@@ -1,15 +1,4 @@
-"""DBpedia (OWL-style, 3rd KG): coverage + class-vs-value + supply/demand.
-Tests whether the value-position inflation seen in Wikidata is item-based-KG-specific.
-Inputs: data/logs/dbpedia/dbpedia_texts.txt (one line per query execution: the LSQ extract
-returns one row per remote execution, so a text repeated n times was executed n times),
-analysis-results/dbpedia-schema/{classes,predicates,instances_per_class}.txt/csv.
-Class usage is counted two ways: once per unique query (as for Wikidata) and per execution.
-Output: out/dbpedia_classpos_used.csv (class, unique_queries, executions, instances), and the
-parse results out/dbpedia_parsed.jsonl.gz: one line per unique cleaned query text with its
-number of executions ("n") and the parser output ("v" valid, "cls" class-position IRIs, "ents"
-entity IRIs, "preds" predicate IRIs). If that file exists, a rerun reads it instead of parsing
-again (minutes instead of hours); delete it to force a new parse.
-Usage: python KG-Usage-analysis/dbpedia_analysis.py [path/to/dbpedia_texts.txt]"""
+
 import csv, sys, json, os, gzip, subprocess, tempfile, importlib.util
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))  # Windows 32-bit C long overflow guard
 spec=importlib.util.spec_from_file_location("pv","Schema-coverage-method/sparql_log_preprocess.py")
