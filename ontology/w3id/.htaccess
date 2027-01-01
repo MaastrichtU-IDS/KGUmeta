@@ -1,6 +1,4 @@
-# w3id.org/kgumeta -> KG usage metadata vocabulary and data
-# To register: copy this file to kgumeta/.htaccess in a fork of https://github.com/perma-id/w3id.org
-# and open a pull request there.
+
 Options +FollowSymLinks
 RewriteEngine on
 
