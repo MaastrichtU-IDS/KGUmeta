@@ -1,6 +1,4 @@
-"""Ranking-sensitive evaluation of the type-suggestion task (review2: "Since the proposed
-application is autocomplete, a ranking-sensitive evaluation or an explanation of why coverage
-alone is sufficient would strengthen the analysis").
+
 
 Top-k coverage (Table 12) measures how much future demand a suggestion LIST captures, but is
 insensitive to the ORDER within that list -- which is exactly what an autocomplete dropdown
