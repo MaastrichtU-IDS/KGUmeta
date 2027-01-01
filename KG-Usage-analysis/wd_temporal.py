@@ -1,10 +1,4 @@
-"""Equal-length-interval temporal trajectory for Wikidata organic queries.
-Upgrades the paper's 2-point (int1 vs int7) Wilcoxon/Spearman comparison to >=3 equal-length
-(28-day) intervals spanning 2017-06..2018-03. The schema universe (TSE) is held FIXED at the
-2017 dump so coverage/rank changes reflect QUERY BEHAVIOR, not schema evolution.
-Per interval: schema coverage, type-frequency vector. Across intervals: coverage trajectory,
-consecutive- and endpoint Spearman rank correlation on type frequencies, Wilcoxon on per-type
-frequency change, and the persistent top-50 'core'."""
+
 import csv, gzip, sys, json, os, subprocess, tempfile, urllib.parse, re, importlib.util
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))  # Windows 32-bit C long overflow guard
 spec=importlib.util.spec_from_file_location("pv","Schema-coverage-method/sparql_log_preprocess.py")
